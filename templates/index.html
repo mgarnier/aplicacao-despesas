@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Classificador de despesas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+    <script src="{{ url_for('static', filename='aplicacao.js') }}" defer></script>
+</head>
+<body>
+    <main class="cartao">
+        <p class="identificacao">FINANÇAS PESSOAIS</p>
+        <h1>Classificador de despesas</h1>
+        <p class="introducao">Descreva uma despesa para receber uma sugestão de categoria.</p>
+
+        <form id="formulario" novalidate>
+            <label for="descricao">Descrição da despesa</label>
+            <textarea id="descricao" name="descricao" rows="3" required
+                placeholder="Ex.: paguei o aluguel deste mês"></textarea>
+            <button id="classificar" type="submit">Classificar despesa</button>
+        </form>
+
+        <p id="mensagem" role="status" aria-live="polite"></p>
+        <section id="resultado" class="resultado" aria-live="polite" hidden>
+            <p>Categoria sugerida</p>
+            <strong id="categoria"></strong>
+        </section>
+
+        <noscript>Ative o JavaScript para classificar uma despesa.</noscript>
+        <p class="observacao">O modelo sempre sugere uma categoria e foi treinado com dados sintéticos. Confira o resultado antes de utilizá-lo.</p>
+    </main>
+</body>
+</html>

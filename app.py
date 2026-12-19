@@ -3,7 +3,7 @@ from pathlib import Path
 
 import joblib
 import sklearn
-from flask import Flask, Response, jsonify, request
+from flask import Flask, Response, jsonify, render_template, request
 from werkzeug.exceptions import BadRequest
 
 
@@ -23,6 +23,11 @@ if set(modelo.classes_) != set(categorias):
     raise RuntimeError("As categorias do modelo diferem dos metadados.")
 
 app = Flask(__name__)
+
+
+@app.get("/")
+def inicio() -> str:
+    return render_template("index.html")
 
 
 @app.post("/classificar")

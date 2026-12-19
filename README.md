@@ -1,6 +1,6 @@
 # Aplicação de classificação de despesas
 
-O back-end Flask recebe uma descrição de despesa e retorna uma categoria prevista. A interface será implementada no próximo passo.
+A aplicação recebe uma descrição de despesa e apresenta uma categoria sugerida pelo modelo.
 
 ## Ambiente
 
@@ -15,13 +15,17 @@ python -m venv .venv
 
 Se `python` não estiver disponível no PATH, substitua-o pelo caminho do executável Python 3.15.1.
 
-## Back-end
+## Executar a aplicação
 
 Na pasta da aplicação, inicie o servidor local:
 
 ```powershell
 .\.venv\Scripts\python.exe app.py
 ```
+
+Abra `http://127.0.0.1:5000/` no navegador, informe uma descrição e selecione **Classificar despesa**. É necessário habilitar JavaScript.
+
+## API
 
 Em outro terminal, envie uma descrição para classificação:
 

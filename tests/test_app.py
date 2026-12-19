@@ -8,6 +8,19 @@ class ClassificarTest(unittest.TestCase):
     def setUp(self) -> None:
         self.cliente = app.test_client()
 
+    def test_pagina_inicial_e_arquivos_da_interface(self) -> None:
+        pagina = self.cliente.get("/")
+
+        self.assertEqual(pagina.status_code, 200)
+        self.assertIn("Classificador de despesas", pagina.get_data(as_text=True))
+        for caminho in ("/static/estilo.css", "/static/aplicacao.js"):
+            with self.subTest(caminho=caminho):
+                resposta = self.cliente.get(caminho)
+                try:
+                    self.assertEqual(resposta.status_code, 200)
+                finally:
+                    resposta.close()
+
     def test_classifica_descricao_e_traduz_categoria(self) -> None:
         with patch.object(modelo, "predict", return_value=["Housing"]) as predizer:
             resposta = self.cliente.post("/classificar", json={"descricao": "  aluguel  "})
