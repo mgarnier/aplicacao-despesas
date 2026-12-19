@@ -50,6 +50,16 @@ Para executar os testes da página e da API, a partir da pasta da aplicação:
 
 Esses testes verificam o funcionamento da aplicação; não medem o desempenho do modelo.
 
+## Base de avaliação do modelo
+
+A base fixa [avaliacao_despesas.csv](tests/dados/avaliacao_despesas.csv) contém 59 despesas em português, distribuídas entre as sete categorias. Ela será utilizada no teste de desempenho; o arquivo traz o identificador original, o texto e a categoria original em inglês.
+
+Fonte: [LazyFinance/ExpenseDataset, partição `test_clean`](https://huggingface.co/datasets/LazyFinance/ExpenseDataset/blob/e00137f3f18266ddc9000042492367d6d506c6ff/data/test_clean.jsonl), revisão `e00137f3f18266ddc9000042492367d6d506c6ff`, de LazyFinance, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A base foi adaptada: foram selecionados os registros `pt-BR` com categoria, mantidos apenas identificador, transcrição e categoria, e removidos os espaços nas extremidades do texto.
+
+Conforme o notebook, o modelo local foi treinado com `train` e `validation`, sem usar `test_clean` no treinamento. Não foram encontrados textos exatamente iguais entre a base de avaliação e essas partições, após remoção de espaços nas extremidades e comparação sem distinção de maiúsculas e minúsculas. Isso não descarta textos semelhantes. O notebook já utilizou `test_clean` para avaliação final; por isso, esta base não substitui uma avaliação nova e independente. Modelos futuros também não devem ser treinados com ela.
+
+Os registros são sintéticos e a amostra é pequena; os resultados não demonstram desempenho em despesas reais.
+
 ## Modelo
 
 `modelo\modelo_despesas.joblib` é uma cópia do modelo local preservado no repositório do notebook; não é o modelo exportado pela execução no Colab. O pipeline já inclui a transformação do texto e o classificador. Arquivos `joblib` só devem ser carregados de fontes confiáveis.
