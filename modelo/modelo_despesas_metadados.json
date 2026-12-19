@@ -1,0 +1,24 @@
+{
+  "dataset": "LazyFinance/ExpenseDataset",
+  "revisao_dataset": "e00137f3f18266ddc9000042492367d6d506c6ff",
+  "idioma": "pt-BR",
+  "algoritmo": "Naive Bayes multinomial",
+  "parametros": {
+    "modelo__alpha": "0.1",
+    "transformacao": "Normalizer()"
+  },
+  "categorias": {
+    "Education": "Educação",
+    "Entertainment": "Entretenimento",
+    "Food": "Alimentação",
+    "Health": "Saúde",
+    "Housing": "Moradia",
+    "Shopping": "Compras",
+    "Transportation": "Transporte"
+  },
+  "python": "3.15.1",
+  "scikit_learn": "1.10.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "joblib": "1.6.0"
+}
