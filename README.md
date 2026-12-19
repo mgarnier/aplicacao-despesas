@@ -64,7 +64,16 @@ Os registros são sintéticos e a amostra é pequena; os resultados não demonst
 
 O critério escolhido para o teste de desempenho é **F1 macro maior ou igual a 0,90**, sem arredondamento antes da comparação. A média considera igualmente as sete categorias, combinando precisão e revocação em cada uma.
 
-Esse limiar é uma meta para o MVP, não uma garantia de desempenho em produção. O modelo selecionado no notebook obteve F1 macro de 0,824849 na validação, antes do retreinamento final com treino e validação; portanto, o limiar escolhido é exigente e o modelo atual poderá ser reprovado. O teste ainda será implementado.
+Esse limiar é uma meta para o MVP, não uma garantia de desempenho em produção. O modelo selecionado no notebook obteve F1 macro de 0,824849 na validação, antes do retreinamento final com treino e validação; portanto, o limiar escolhido é exigente e o modelo atual poderá ser reprovado.
+
+Para executar o teste de desempenho, instale as dependências de desenvolvimento e execute o PyTest a partir da pasta da aplicação:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m pytest tests/test_desempenho_modelo.py -q -s
+```
+
+O teste carrega o mesmo modelo utilizado pela aplicação, informa o F1 macro e falha caso ele fique abaixo do limiar. Execute-o antes de implantar um modelo substituto.
 
 ## Modelo
 
