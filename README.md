@@ -1,6 +1,6 @@
 # Aplicação de classificação de despesas
 
-Preparação da aplicação full stack. O back-end Flask e a interface serão implementados nos próximos passos.
+O back-end Flask recebe uma descrição de despesa e retorna uma categoria prevista. A interface será implementada no próximo passo.
 
 ## Ambiente
 
@@ -14,6 +14,30 @@ python -m venv .venv
 ```
 
 Se `python` não estiver disponível no PATH, substitua-o pelo caminho do executável Python 3.15.1.
+
+## Back-end
+
+Na pasta da aplicação, inicie o servidor local:
+
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
+
+Em outro terminal, envie uma descrição para classificação:
+
+```powershell
+Invoke-RestMethod -Uri 'http://127.0.0.1:5000/classificar' -Method Post `
+  -ContentType 'application/json; charset=utf-8' `
+  -Body '{"descricao":"paguei o aluguel"}'
+```
+
+O endpoint retorna JSON no formato `{"categoria": "Moradia"}`. Uma descrição ausente, vazia ou inválida retorna status 400; uma requisição sem conteúdo JSON retorna 415. Nessas situações, a resposta contém uma mensagem no campo `erro`.
+
+Para executar os testes funcionais do back-end:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 ## Modelo
 
