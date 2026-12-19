@@ -60,6 +60,12 @@ Conforme o notebook, o modelo local foi treinado com `train` e `validation`, sem
 
 Os registros são sintéticos e a amostra é pequena; os resultados não demonstram desempenho em despesas reais.
 
+### Critério de desempenho
+
+O critério escolhido para o teste de desempenho é **F1 macro maior ou igual a 0,90**, sem arredondamento antes da comparação. A média considera igualmente as sete categorias, combinando precisão e revocação em cada uma.
+
+Esse limiar é uma meta para o MVP, não uma garantia de desempenho em produção. O modelo selecionado no notebook obteve F1 macro de 0,824849 na validação, antes do retreinamento final com treino e validação; portanto, o limiar escolhido é exigente e o modelo atual poderá ser reprovado. O teste ainda será implementado.
+
 ## Modelo
 
 `modelo\modelo_despesas.joblib` é uma cópia do modelo local preservado no repositório do notebook; não é o modelo exportado pela execução no Colab. O pipeline já inclui a transformação do texto e o classificador. Arquivos `joblib` só devem ser carregados de fontes confiáveis.
