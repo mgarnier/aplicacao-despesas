@@ -88,3 +88,27 @@ O classificador de controle foi usado apenas nessa verificação e não é execu
 A aplicação verifica na inicialização se a versão do scikit-learn e as classes do modelo correspondem aos metadados. Se houver erro de carregamento ou incompatibilidade, confira os arquivos do modelo e reinstale as dependências do arquivo `requirements.txt` no ambiente virtual.
 
 As categorias são: Alimentação, Compras, Educação, Entretenimento, Moradia, Saúde e Transporte. O modelo sempre sugere uma delas, inclusive para descrições fora do escopo. Os dados de treinamento são sintéticos; seu desempenho em despesas reais não foi estabelecido. Confira a sugestão antes de utilizá-la.
+
+## Reflexão sobre segurança e privacidade
+
+### Fluxo e dados
+
+O navegador envia a descrição em JSON para `POST /classificar`. A API a processa com o modelo carregado em memória e devolve uma categoria. Uma descrição ou categoria pode revelar informações pessoais, financeiras ou de saúde.
+
+A aplicação não possui banco de dados e o código não registra explicitamente o texto recebido. Isso não garante ausência de retenção: navegador, servidor, infraestrutura ou ferramentas de diagnóstico podem guardar dados ou metadados, como endereço IP, horário e rota acessada. Para demonstrações, prefira descrições fictícias.
+
+### Controles existentes
+
+- O servidor de desenvolvimento é iniciado localmente, com depuração desativada. Ele não é adequado para produção.
+- A API valida o tipo de conteúdo, a estrutura JSON e a presença de uma descrição textual não vazia. A interface exibe as respostas como texto, sem interpretá-las como HTML.
+- As versões das dependências diretas estão fixadas. Na inicialização, a aplicação confere a versão do scikit-learn e as classes do modelo; essas verificações não comprovam a origem nem a integridade do arquivo.
+- O teste de desempenho permite reprovar um modelo abaixo do limiar definido, mas não há bloqueio automático de implantação configurado.
+
+### Riscos e medidas recomendadas
+
+- **Dados pessoais:** coletar apenas o necessário, evitar identificadores nas descrições e restringir acesso a eventuais dados e logs. Antes de compartilhar dados, remover ou generalizar informações identificáveis e avaliar o risco de reidentificação. Pseudonimização não é anonimização; caso exista uma tabela de correspondência, protegê-la separadamente. Definir retenção e exclusão também para cópias e backups.
+- **Exposição da API:** a aplicação não configura autenticação, HTTPS ou limitação de requisições. Antes de disponibilizá-la em rede, usar servidor apropriado, HTTPS e controles de acesso proporcionais ao ambiente. Configurar limites de tamanho das requisições e do texto, além de limites de taxa e monitoramento, para reduzir abuso e consumo excessivo de recursos.
+- **Modelo e dependências:** `joblib.load` pode executar código ao desserializar arquivos. Carregar somente modelos de fonte confiável e verificar sua procedência e integridade **antes** do carregamento; restringir quem pode substituí-los. Monitorar dependências, atualizá-las de forma controlada e repetir os testes de compatibilidade e desempenho.
+- **Resultados incorretos:** o modelo sempre retorna uma categoria, mesmo para entradas fora do escopo. Manter a indicação de que se trata de uma sugestão, prever revisão humana e avaliar erros por categoria com dados reais autorizados antes de qualquer uso mais sensível.
+
+Essas recomendações para uma implantação futura não estão implementadas apenas por constarem aqui. Esta reflexão não substitui uma avaliação de segurança e privacidade adequada ao ambiente de uso.
