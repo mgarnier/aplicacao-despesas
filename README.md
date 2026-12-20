@@ -52,7 +52,7 @@ Esses testes verificam o funcionamento da aplicação; não medem o desempenho d
 
 ## Base de avaliação do modelo
 
-A base fixa [avaliacao_despesas.csv](tests/dados/avaliacao_despesas.csv) contém 59 despesas em português, distribuídas entre as sete categorias. Ela será utilizada no teste de desempenho; o arquivo traz o identificador original, o texto e a categoria original em inglês.
+A base fixa [avaliacao_despesas.csv](tests/dados/avaliacao_despesas.csv) contém 59 despesas em português, distribuídas entre as sete categorias. Ela é utilizada no teste de desempenho; o arquivo traz o identificador original, o texto e a categoria original em inglês.
 
 Fonte: [LazyFinance/ExpenseDataset, partição `test_clean`](https://huggingface.co/datasets/LazyFinance/ExpenseDataset/blob/e00137f3f18266ddc9000042492367d6d506c6ff/data/test_clean.jsonl), revisão `e00137f3f18266ddc9000042492367d6d506c6ff`, de LazyFinance, sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). A base foi adaptada: foram selecionados os registros `pt-BR` com categoria, mantidos apenas identificador, transcrição e categoria, e removidos os espaços nas extremidades do texto.
 
@@ -64,16 +64,22 @@ Os registros são sintéticos e a amostra é pequena; os resultados não demonst
 
 O critério escolhido para o teste de desempenho é **F1 macro maior ou igual a 0,90**, sem arredondamento antes da comparação. A média considera igualmente as sete categorias, combinando precisão e revocação em cada uma.
 
-Esse limiar é uma meta para o MVP, não uma garantia de desempenho em produção. O modelo selecionado no notebook obteve F1 macro de 0,824849 na validação, antes do retreinamento final com treino e validação; portanto, o limiar escolhido é exigente e o modelo atual poderá ser reprovado.
+Esse limiar é uma meta para o MVP, não uma garantia de desempenho em produção. O modelo selecionado no notebook obteve F1 macro de 0,824849 na validação, antes do retreinamento final com treino e validação; esse resultado não é diretamente comparável ao teste do modelo final na base fixa.
 
-Para executar o teste de desempenho, instale as dependências de desenvolvimento e execute o PyTest a partir da pasta da aplicação:
+Para executar o teste de desempenho, instale as dependências de [requirements-dev.txt](requirements-dev.txt) e execute o PyTest a partir da pasta da aplicação:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 .\.venv\Scripts\python.exe -m pytest tests/test_desempenho_modelo.py -q -s
 ```
 
-O teste carrega o mesmo modelo utilizado pela aplicação, informa o F1 macro e falha caso ele fique abaixo do limiar. Execute-o antes de implantar um modelo substituto.
+O teste carrega o mesmo modelo utilizado pela aplicação, informa o F1 macro e falha caso ele fique abaixo do limiar. Erros de carregamento ou problemas na base também causam falha. Execute-o antes de implantar um modelo substituto; não há bloqueio automático de implantação configurado.
+
+### Resultado da validação
+
+Em 19/12/2026, o modelo local preservado obteve F1 macro de **0,9161998132586368** na base fixa e passou no teste. Em uma cópia isolada, um classificador de controle que sempre prevê Educação obteve **0,03411513859275053** e foi reprovado. O modelo original não foi substituído.
+
+O classificador de controle foi usado apenas nessa verificação e não é executado automaticamente pelo comando acima. Os resultados dependem do modelo e da base utilizados e não comprovam desempenho em dados reais.
 
 ## Modelo
 
